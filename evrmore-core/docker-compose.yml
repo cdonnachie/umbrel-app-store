@@ -1,0 +1,42 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # <app-id>_<service>_1
+      APP_HOST: evrmore-core_web_1
+      APP_PORT: 3000
+
+  node:
+    # Pin the digest once the Publish image workflow has run: `<tag>@sha256:<digest>`,
+    # taken from the imagetools line at the end of the workflow log.
+    image: ghcr.io/cdonnachie/evrmore-core:2.0.0test1
+    user: "1000:1000"
+    restart: on-failure
+    # Time for evrmored to write its databases out on shutdown
+    stop_grace_period: 15m
+    ports:
+      # Inbound peers. RPC stays on the Umbrel network, for the dashboard and other apps.
+      - "${APP_EVRMORE_P2P_PORT}:${APP_EVRMORE_P2P_PORT}"
+    volumes:
+      - ${APP_DATA_DIR}/data/evrmore:/data/evrmore
+    environment:
+      EVRMORE_NETWORK: "${APP_EVRMORE_NETWORK}"
+      P2P_PORT: "${APP_EVRMORE_P2P_PORT}"
+      RPC_PORT: "${APP_EVRMORE_RPC_PORT}"
+      RPC_USER: "${APP_EVRMORE_RPC_USER}"
+      RPC_PASS: "${APP_EVRMORE_RPC_PASS}"
+      RPC_ALLOW: "${NETWORK_IP}/16"
+
+  web:
+    image: ghcr.io/cdonnachie/evrmore-core-ui:1.0.0
+    user: "1000:1000"
+    restart: on-failure
+    depends_on:
+      - node
+    environment:
+      RPC_HOST: "${APP_EVRMORE_NODE_HOST}"
+      RPC_PORT: "${APP_EVRMORE_RPC_PORT}"
+      RPC_USER: "${APP_EVRMORE_RPC_USER}"
+      RPC_PASS: "${APP_EVRMORE_RPC_PASS}"
+      P2P_PORT: "${APP_EVRMORE_P2P_PORT}"

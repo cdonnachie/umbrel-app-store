@@ -1,0 +1,94 @@
+manifestVersion: 1.1
+id: evrmore-core
+storage:
+  dataRoot: data
+category: crypto
+name: Evrmore Core (testnet)
+version: "2.0.0test1"
+tagline: Run a full node of the Evrmore test network
+icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore/master/src/qt/res/icons/evrmore.png
+description: >-
+  Run your own Evrmore node. It downloads and checks every block of the Evrmore test
+  network and helps keep the network decentralised by relaying blocks and transactions
+  to other nodes.
+
+
+  This app runs the testnet pre-release, v2.0.0test. The mainnet releases cannot connect
+  to the test network at all, so the two are not interchangeable. Nothing here holds
+  anything of value: test coins and test assets are not money.
+
+
+  It runs with the transaction, address, asset and spent indexes switched on, because the
+  applications that use this node need all four. Switching one off later means reindexing
+  the whole chain, so the first sync does the work once.
+
+
+  The dashboard shows how far the node has synchronised, its peers, the mempool, the
+  latest blocks, and the network hashrate and difficulty. It also reports whether each of
+  the four indexes is available, and what the node's own wallet holds. Its Connect tab has
+  the P2P address and the RPC host and port other apps on your Umbrel use to reach the
+  node.
+releaseNotes: ""
+
+developer: Evrmore
+website: https://evrmorecoin.org
+dependencies: []
+repo: https://github.com/EvrmoreOrg/Evrmore
+support: https://github.com/EvrmoreOrg/Evrmore/issues
+
+port: 7893
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+widgets:
+  - id: "stats"
+    type: "four-stats"
+    refresh: "5s"
+    endpoint: "web:3000/api/widget/stats"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "Connections"
+          text: "8"
+          subtext: "peers"
+        - title: "Mempool"
+          text: "12.4"
+          subtext: "kB"
+        - title: "Hashrate"
+          text: "1.2"
+          subtext: "GH/s"
+        - title: "Block"
+          text: "1731558"
+          subtext: "test"
+  - id: "sync"
+    type: "text-with-progress"
+    refresh: "2s"
+    endpoint: "web:3000/api/widget/sync"
+    link: ""
+    example:
+      type: "text-with-progress"
+      link: ""
+      title: "Blockchain sync"
+      text: "83%"
+      progressLabel: "Block 1,430,000 of 1,731,558"
+      progress: 0.83
+# The chain can be downloaded again; the wallet cannot. wallet.dat stays in backups.
+# Both layouts are listed because a node started with testnet=1 keeps its chain data in
+# a subdirectory, and which name it uses has not been confirmed for this release.
+backupIgnore:
+  - data/evrmore/blocks/*
+  - data/evrmore/chainstate/*
+  - data/evrmore/indexes/*
+  - data/evrmore/debug.log
+  - data/evrmore/*/blocks/*
+  - data/evrmore/*/chainstate/*
+  - data/evrmore/*/indexes/*
+  - data/evrmore/*/debug.log
+
+submitter: Craig Donnachie
+submission: https://github.com/cdonnachie/umbrel-app-store
