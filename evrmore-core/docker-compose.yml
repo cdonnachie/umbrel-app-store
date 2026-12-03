@@ -8,9 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    # Pin the digest once the Publish image workflow has run: `<tag>@sha256:<digest>`,
-    # taken from the imagetools line at the end of the workflow log.
-    image: ghcr.io/cdonnachie/evrmore-core:2.0.0test1
+    image: ghcr.io/cdonnachie/evrmore-core:2.0.0test1@sha256:afce22dfaa9fd8c657b3b2eb40cb33f6c111700b5e0bd5598d14da998ee16b97
     user: "1000:1000"
     restart: on-failure
     # Time for evrmored to write its databases out on shutdown
@@ -29,7 +27,7 @@ services:
       RPC_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/cdonnachie/evrmore-core-ui:1.0.0
+    image: ghcr.io/cdonnachie/evrmore-core-ui:1.0.0@sha256:0d9c25318aecc14b76c6debfe8565f53b2538a497fb8b335aa57343d05e96b94
     user: "1000:1000"
     restart: on-failure
     depends_on:
