@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Evrmore Core (testnet)
-version: "2.0.0test1"
+version: "2.0.0test1-patch.1"
 tagline: Run a full node of the Evrmore test network
 icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
 description: >-
@@ -28,7 +28,13 @@ description: >-
   the four indexes is available, and what the node's own wallet holds. Its Connect tab has
   the P2P address and the RPC host and port other apps on your Umbrel use to reach the
   node.
-releaseNotes: ""
+releaseNotes: >-
+  The dashboard now carries Evrmore's own logomark and colours, and the app icon comes
+  from the Evrmore branding kit. The Connect tab gained the RPC user and password, masked
+  until shown, for configuring something that is not installed from this app store.
+
+
+  The node itself is unchanged.
 
 developer: Evrmore
 website: https://evrmorecoin.org
