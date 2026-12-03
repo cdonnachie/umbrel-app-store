@@ -27,7 +27,7 @@ services:
       RPC_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/cdonnachie/evrmore-core-ui:1.0.3@sha256:d26df0a1119461e1441c9b1ecba613692a6843b8f61646b78035bbb5e371eb43
+    image: ghcr.io/cdonnachie/evrmore-core-ui:1.0.4@sha256:32f7c9bf10350630a868a2e5613316ec009300f1086cb5ee828031beaf30e628
     user: "1000:1000"
     restart: on-failure
     depends_on:

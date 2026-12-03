@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Evrmore Core
-version: "1.1.0-patch.1"
+version: "1.1.0-patch.2"
 tagline: Run a full node of the Evrmore network
 icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
 description: >-
@@ -29,8 +29,27 @@ description: >-
 
   This is the Evrmore network. For the test network, install Evrmore Core (testnet)
   instead; the two can run side by side and keep separate data.
-releaseNotes: ""
+releaseNotes: >-
+  All four indexes could show as unreadable for the first five minutes after the app
+  started. Evrmore refuses every call while it is still coming up, and in a batch each
+  call carries its own refusal rather than the batch failing, so the dashboard read four
+  refusals as four verdicts — and then kept them for five minutes.
 
+
+  It now recognises a node that is still starting, and an undecided reading is re-asked
+  within seconds instead of being kept.
+
+
+  A node busy verifying blocks stops answering for a while. That used to show as
+  "Starting — the node is not answering yet" above figures that were minutes old and
+  looked current. It now says the node is busy, dims those figures and gives the time
+  they were taken.
+
+
+  Three smaller fixes: addressindex was tested against a message the node never sends;
+  the address used to test it was a testnet address, so that test could never pass on
+  mainnet; and assetindex now reads as untested, rather than unreadable, before assets
+  are active at the current height.
 developer: Evrmore
 website: https://evrmorecoin.org
 dependencies: []
