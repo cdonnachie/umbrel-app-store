@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Evrmore Core (testnet)
-version: "2.0.0-test1.patch.2"
+version: "2.0.0-test1.patch.3"
 tagline: Run a full node of the Evrmore test network
 icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
 description: >-
@@ -29,12 +29,12 @@ description: >-
   the P2P address and the RPC host and port other apps on your Umbrel use to reach the
   node.
 releaseNotes: >-
-  The dashboard was reading three of the four index probes wrongly. spentindex said
-  unreadable while it was switched on, and assetindex said available without having
-  proved anything. Each index is now probed the way that index actually refuses.
+  evrmore-cli now works in the app’s terminal without arguments. It was looking for a
+  configuration directory it has no permission to create, and failing with an error that
+  named boost::filesystem rather than the real problem.
 
 
-  The node itself is unchanged.
+  Evrmore Core itself is unchanged.
 
 developer: Evrmore
 website: https://evrmorecoin.org

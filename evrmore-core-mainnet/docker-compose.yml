@@ -1,0 +1,40 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # <app-id>_<service>_1
+      APP_HOST: evrmore-core-mainnet_web_1
+      APP_PORT: 3000
+
+  node:
+    image: ghcr.io/cdonnachie/evrmore-core:1.1.0@sha256:c49d8f9a1adadc8c91d7a5129739ab0888399fe6f94d36f467620c01c8585659
+    user: "1000:1000"
+    restart: on-failure
+    # Time for evrmored to write its databases out on shutdown
+    stop_grace_period: 15m
+    ports:
+      # Inbound peers. RPC stays on the Umbrel network, for the dashboard and other apps.
+      - "${APP_EVRMORE_MAINNET_P2P_PORT}:${APP_EVRMORE_MAINNET_P2P_PORT}"
+    volumes:
+      - ${APP_DATA_DIR}/data/evrmore:/data/evrmore
+    environment:
+      EVRMORE_NETWORK: "${APP_EVRMORE_MAINNET_NETWORK}"
+      P2P_PORT: "${APP_EVRMORE_MAINNET_P2P_PORT}"
+      RPC_PORT: "${APP_EVRMORE_MAINNET_RPC_PORT}"
+      RPC_USER: "${APP_EVRMORE_MAINNET_RPC_USER}"
+      RPC_PASS: "${APP_EVRMORE_MAINNET_RPC_PASS}"
+      RPC_ALLOW: "${NETWORK_IP}/16"
+
+  web:
+    image: ghcr.io/cdonnachie/evrmore-core-ui:1.0.2@sha256:cb36fc362c2e949d423a5eb0a157d374c5bca536ecd988c3e933704d78ebc0c7
+    user: "1000:1000"
+    restart: on-failure
+    depends_on:
+      - node
+    environment:
+      RPC_HOST: "${APP_EVRMORE_MAINNET_NODE_HOST}"
+      RPC_PORT: "${APP_EVRMORE_MAINNET_RPC_PORT}"
+      RPC_USER: "${APP_EVRMORE_MAINNET_RPC_USER}"
+      RPC_PASS: "${APP_EVRMORE_MAINNET_RPC_PASS}"
+      P2P_PORT: "${APP_EVRMORE_MAINNET_P2P_PORT}"

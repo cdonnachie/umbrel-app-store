@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    image: ghcr.io/cdonnachie/evrmore-core:2.0.0test1@sha256:afce22dfaa9fd8c657b3b2eb40cb33f6c111700b5e0bd5598d14da998ee16b97
+    image: ghcr.io/cdonnachie/evrmore-core:2.0.0test1@sha256:47f4e4647f38f555d1dcf837b1d56a953d76326f94c012559524458f4465333d
     user: "1000:1000"
     restart: on-failure
     # Time for evrmored to write its databases out on shutdown
