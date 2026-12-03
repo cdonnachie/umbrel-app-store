@@ -6,7 +6,7 @@ category: crypto
 name: Evrmore Core (testnet)
 version: "2.0.0test1"
 tagline: Run a full node of the Evrmore test network
-icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore/master/src/qt/res/icons/evrmore.png
+icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
 description: >-
   Run your own Evrmore node. It downloads and checks every block of the Evrmore test
   network and helps keep the network decentralised by relaying blocks and transactions
