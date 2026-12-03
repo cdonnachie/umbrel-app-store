@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Evrmore Core
-version: "1.1.0"
+version: "1.1.0-patch.1"
 tagline: Run a full node of the Evrmore network
 icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
 description: >-
