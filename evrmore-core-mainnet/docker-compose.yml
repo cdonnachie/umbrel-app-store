@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    image: ghcr.io/cdonnachie/evrmore-core:1.1.0@sha256:8294965d2507c7e1be17ae017e356d6d5a459cb68e2aa1adcd003cca7a188fb8
+    image: ghcr.io/cdonnachie/evrmore-core:1.1.0@sha256:86b0c163b0ab9a7a6bf10d86a5f074620824eeecb2e8402e2898481ab006b08b
     user: "1000:1000"
     restart: on-failure
     # Time for evrmored to write its databases out on shutdown
@@ -29,7 +29,7 @@ services:
       RPC_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/cdonnachie/evrmore-core-ui:1.1.0@sha256:213ab171c90237288e9805444a1e0fbc2a8dd80f9a439765e0fdd7c160c2284b
+    image: ghcr.io/cdonnachie/evrmore-core-ui:1.2.0@sha256:6d66ffa9ff963d5d4a3ea5180ae0ec28ceaedaf900aac88b9b962dc606d856a5
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"
