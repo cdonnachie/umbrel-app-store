@@ -29,7 +29,7 @@ services:
       RPC_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/cdonnachie/evrmore-core-ui:1.2.0@sha256:6d66ffa9ff963d5d4a3ea5180ae0ec28ceaedaf900aac88b9b962dc606d856a5
+    image: ghcr.io/cdonnachie/evrmore-core-ui:1.2.1@sha256:2edfb90b0de3040a8274bbd61c69765f5b568dc9dc25ad6902222564722898b7
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"

@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Evrmore Core (testnet)
-version: "2.0.0-test1.patch.7"
+version: "2.0.0-test1.patch.8"
 tagline: Run a full node of the Evrmore test network
 icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
 description: >-
@@ -42,7 +42,8 @@ releaseNotes: >-
 
   While the node is syncing, the dashboard keeps counting blocks instead of saying the
   node is busy, and a page opened during the sync shows the last figures straight away.
-  The node now has more RPC threads, so apps using it wait less while it syncs.
+  The node now has more RPC threads, so apps using it wait less while it syncs. The
+  home-screen widgets show the sync instead of an error.
 developer: Evrmore
 website: https://evrmorecoin.org
 dependencies: []
