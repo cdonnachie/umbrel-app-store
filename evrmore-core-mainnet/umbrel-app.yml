@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Evrmore Core
-version: "1.1.0-patch.5"
+version: "1.1.0-patch.6"
 tagline: Run a full node of the Evrmore network
 icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
 description: >-
@@ -34,18 +34,8 @@ description: >-
   This is the Evrmore network. For the test network, install Evrmore Core (testnet)
   instead; the two can run side by side and keep separate data.
 releaseNotes: >-
-  The Wallet tab now lists the wallet's addresses and gives a new address to receive EVR
-  or assets, with its QR code. It can encrypt the wallet with a passphrase (the node
-  restarts, and from then on starts locked), unlock it for a while or until the node
-  restarts, lock it, and change the passphrase. It shows the wallet's 12 recovery words,
-  for the passphrase once the wallet is encrypted, and reminds you to write them down. An
-  EvrLight seller cannot sign a sale while the wallet is locked.
-
-
-  While the node is syncing, the dashboard keeps counting blocks instead of saying the
-  node is busy, and a page opened during the sync shows the last figures straight away.
-  The node now has more RPC threads, so apps using it wait less while it syncs. The
-  home-screen widgets show the sync instead of an error.
+  Apps that use this node, such as Evrmore Solo Pool, now get the node's own RPC password.
+  The password itself does not change.
 developer: Evrmore
 website: https://evrmorecoin.org
 dependencies: []

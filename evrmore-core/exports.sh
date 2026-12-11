@@ -12,4 +12,7 @@ export APP_EVRMORE_P2P_PORT="7891"
 export APP_EVRMORE_RPC_PORT="7892"
 
 export APP_EVRMORE_RPC_USER="umbrel"
-export APP_EVRMORE_RPC_PASS="$(derive_entropy "${app_entropy_identifier}-rpc-password")"
+# From this app's own id, not ${app_entropy_identifier}: umbreld sources this file for each app
+# that depends on this one, and there app_entropy_identifier names that app. For this app
+# both give the same password, so an installed node keeps its own.
+export APP_EVRMORE_RPC_PASS="$(derive_entropy "app-${EXPORTS_APP_ID}-seed-rpc-password")"

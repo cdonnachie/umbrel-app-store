@@ -1,0 +1,45 @@
+manifestVersion: 1.1
+id: evrmore-solo-pool
+storage:
+  dataRoot: data
+category: crypto
+name: Evrmore Solo Pool
+version: "1.0.0"
+tagline: Solo mine Evrmore on your own node
+icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
+description: >-
+  A solo mining pool for Evrmore (EVR) that takes its work from the Evrmore Core app on
+  your Umbrel. Point your EvrProgPoW GPU miners at it, and each logs in with its own
+  Evrmore address: a block it finds pays that address the reward, less the 10% miner dev
+  fund every Evrmore block pays. There is no pool balance, no payout to wait for and no
+  pool fee.
+
+
+  The pool checks every share and sets each miner's difficulty, so its page shows real
+  hashrates: how to connect a miner, the pool's hashrate, the expected time to a block at
+  that hashrate, each worker's shares and best share, and the blocks found as they mature.
+  Its charts show the hashrate of each worker, accepted and rejected shares, and how close
+  the best shares came to a block, over 24 hours or 7 days. Its Settings set the name
+  written into each block and the difficulty new miners start at.
+
+
+  The pool makes no connection anywhere but your node. Evrmore Core has to be fully
+  synchronised before the pool can hand out work.
+releaseNotes: >-
+  First release.
+developer: Craig Donnachie
+website: https://evrmorecoin.org
+dependencies:
+  - evrmore-core-mainnet
+repo: https://github.com/cdonnachie/evrmore-solo-pool-docker
+support: https://github.com/cdonnachie/evrmore-solo-pool-docker/issues
+
+port: 7894
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: Craig Donnachie
+submission: https://github.com/cdonnachie/umbrel-app-store
