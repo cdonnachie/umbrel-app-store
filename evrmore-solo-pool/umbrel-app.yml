@@ -6,7 +6,7 @@ category: crypto
 name: Evrmore Solo Pool
 version: "1.0.0"
 tagline: Solo mine Evrmore on your own node
-icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
+icon: https://raw.githubusercontent.com/cdonnachie/umbrel-app-store/main/gallery/evrmore-solo-pool/icon.png
 description: >-
   A solo mining pool for Evrmore (EVR) that takes its work from the Evrmore Core app on
   your Umbrel. Point your EvrProgPoW GPU miners at it, and each logs in with its own
