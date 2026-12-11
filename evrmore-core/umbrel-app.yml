@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Evrmore Core (testnet)
-version: "2.0.0-test1.patch.9"
+version: "2.0.0-test1.patch.10"
 tagline: Run a full node of the Evrmore test network
 icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
 description: >-
@@ -32,8 +32,13 @@ description: >-
   port other apps on your Umbrel use to reach the node, and its Settings tab changes peers
   and memory use; the four indexes stay on.
 releaseNotes: >-
-  Apps that use this node now get the node's own RPC password. The password itself does
-  not change.
+  The Wallet tab shows coins the node mined that are still maturing, beside the balance and per
+  address, with unconfirmed coins; before, mined coins showed nowhere until their block had 100
+  confirmations. Each address has a QR button that shows its QR code.
+
+
+  The Copy buttons work when the page is opened at http://umbrel.local; before, the browser
+  refused them on a page without HTTPS.
 developer: Evrmore
 website: https://evrmorecoin.org
 dependencies: []
