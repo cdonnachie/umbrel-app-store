@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Evrmore Solo Pool
-version: "1.0.1"
+version: "1.0.2"
 tagline: Solo mine Evrmore on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/umbrel-app-store/main/gallery/evrmore-solo-pool/icon.png
 description: >-
@@ -26,6 +26,7 @@ description: >-
   The pool makes no connection anywhere but your node. Evrmore Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
+  Blocks found counts every block the pool has found; before, it stopped at the latest 50.
   The Copy buttons work when the page is opened at http://umbrel.local; before, the browser
   refused them on a page without HTTPS.
 developer: Craig Donnachie
