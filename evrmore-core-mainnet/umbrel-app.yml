@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Evrmore Core
-version: "1.1.0-patch.7"
+version: "1.1.0-patch.8"
 tagline: Run a full node of the Evrmore network
 icon: https://raw.githubusercontent.com/EvrmoreOrg/Evrmore-Branding-Kit/master/Evrmore_Logos/PNG/evr_logo_512.png
 description: >-
@@ -34,6 +34,9 @@ description: >-
   This is the Evrmore network. For the test network, install Evrmore Core (testnet)
   instead; the two can run side by side and keep separate data.
 releaseNotes: >-
+  The incoming connections setting now names the port to forward on your router: TCP 8820.
+
+
   The Wallet tab shows coins the node mined that are still maturing, beside the balance and per
   address, with unconfirmed coins; before, mined coins showed nowhere until their block had 100
   confirmations. Each address has a QR button that shows its QR code.
