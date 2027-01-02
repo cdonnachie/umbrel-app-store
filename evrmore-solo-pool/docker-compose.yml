@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   pool:
-    image: ghcr.io/cdonnachie/evrmore-solo-pool:1.0.7@sha256:460c22a03737904bc39a5a1a8de231265212bb571034f24019714afb99844f4e
+    image: ghcr.io/cdonnachie/evrmore-solo-pool:1.0.8@sha256:d7e724b1ac7244293a127d7afeedd53baed906a22985c1c6245cf2c0b1d1130f
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 30s
